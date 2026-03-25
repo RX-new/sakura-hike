@@ -1,0 +1,1137 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 小队长的樱花徒步计划</title>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .page { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "Microsoft YaHei", "Comic Sans MS", sans-serif;
+            background: #FFF0F5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .page {
+            max-width: 700px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(255,105,180,0.15);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            color: #FF69B4;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        /* 小队长证书 */
+        .badge-area {
+            text-align: center;
+            background: linear-gradient(135deg, #FFF0F5, #FFE4E1);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px dashed #FFB7C5;
+        }
+        .badge-area .badge-icon { font-size: 50px; }
+        .badge-area h2 { color: #FF1493; font-size: 20px; margin: 8px 0 4px; }
+        .badge-area .name-input {
+            font-size: 24px;
+            border: none;
+            border-bottom: 2px dashed #FFB7C5;
+            background: transparent;
+            text-align: center;
+            width: 200px;
+            color: #FF1493;
+            font-weight: bold;
+            outline: none;
+        }
+        .badge-area p { font-size: 13px; color: #999; margin-top: 8px; }
+
+        /* 步骤卡片 */
+        .step {
+            background: #FFFAF0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #FFB7C5;
+            position: relative;
+        }
+        .step.done { border-left-color: #4CAF50; background: #F0FFF0; }
+        .step-number {
+            position: absolute;
+            top: -12px;
+            left: 15px;
+            background: #FF69B4;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .step.done .step-number { background: #4CAF50; }
+        .step h3 {
+            font-size: 17px;
+            color: #FF69B4;
+            margin-bottom: 10px;
+            padding-left: 25px;
+        }
+        .step.done h3 { color: #4CAF50; }
+
+        /* 妈妈悄悄话 */
+        .mom-tip {
+            background: #F0F8FF;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: #666;
+            border-left: 3px solid #87CEEB;
+        }
+        .mom-tip::before { content: "💡 妈妈引导提示："; font-weight: bold; color: #4A90D9; }
+
+        /* 选择卡片 */
+        .choice-cards {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .choice-card {
+            flex: 1;
+            min-width: 140px;
+            background: white;
+            border: 2px solid #FFE4E1;
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .choice-card:hover { border-color: #FF69B4; transform: scale(1.02); }
+        .choice-card.selected {
+            border-color: #FF69B4;
+            background: #FFF0F5;
+            box-shadow: 0 2px 10px rgba(255,105,180,0.2);
+        }
+        .choice-card .icon { font-size: 30px; }
+        .choice-card .label { font-size: 13px; font-weight: 600; margin-top: 5px; }
+        .choice-card .detail { font-size: 11px; color: #999; margin-top: 3px; }
+
+        /* 清单 */
+        .checklist { list-style: none; padding: 0; }
+        .checklist li {
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        .checklist li:hover { background: #FFF0F5; }
+        .checklist li.checked {
+            background: #F0FFF0;
+            text-decoration: line-through;
+            color: #999;
+        }
+        .checklist li::before { content: "⬜ "; font-size: 16px; }
+        .checklist li.checked::before { content: "✅ "; }
+
+        /* 写字区域 */
+        .write-area {
+            width: 100%;
+            min-height: 60px;
+            border: 2px dashed #FFE4E1;
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 14px;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            background: #FFFAF0;
+        }
+        .write-area:focus { border-color: #FFB7C5; }
+
+        /* 天气区 */
+        .weather-box {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .weather-item {
+            text-align: center;
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 2px solid #f0f0f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .weather-item:hover { border-color: #FFB7C5; }
+        .weather-item.selected { border-color: #FF69B4; background: #FFF0F5; }
+        .weather-item .w-icon { font-size: 28px; }
+        .weather-item .w-text { font-size: 12px; color: #666; margin-top: 3px; }
+
+        /* 进度条 */
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 20px;
+            height: 25px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #FFB7C5, #FF69B4);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 成就徽章 */
+        .achievements {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        .achievement {
+            width: 70px;
+            text-align: center;
+            opacity: 0.3;
+            transition: all 0.3s;
+        }
+        .achievement.unlocked { opacity: 1; transform: scale(1.1); }
+        .achievement .a-icon { font-size: 35px; }
+        .achievement .a-text { font-size: 10px; color: #666; margin-top: 3px; }
+
+        /* 徒步当日卡 */
+        .day-card {
+            background: linear-gradient(135deg, #FFB7C5, #FF69B4);
+            color: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .day-card h3 { margin-bottom: 10px; }
+        .day-card .timeline-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .day-card .time-dot {
+            width: 24px;
+            height: 24px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 12px;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        /* 打印按钮 */
+        .print-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 40px;
+            background: #FF69B4;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .print-btn:hover { background: #FF1493; }
+
+        /* 照片任务 */
+        .photo-missions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .photo-mission {
+            background: white;
+            border: 2px dashed #FFE4E1;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .photo-mission:hover { border-color: #FF69B4; }
+        .photo-mission.done { border-color: #4CAF50; background: #F0FFF0; border-style: solid; }
+        .photo-mission .pm-icon { font-size: 24px; }
+        .photo-mission .pm-text { font-size: 11px; color: #666; margin-top: 4px; }
+        .photo-mission img.pm-photo {
+            width: 100%; border-radius: 8px;
+            margin-top: 6px; max-height: 120px;
+            object-fit: cover;
+        }
+        .photo-mission .pm-upload {
+            display: block; margin-top: 6px;
+            font-size: 11px; color: #FF69B4;
+            cursor: pointer;
+        }
+        .photo-mission input[type="file"] { display: none; }
+
+        /* 导航按钮 */
+        .nav-link {
+            display: inline-block; margin-top: 6px;
+            padding: 6px 16px; border-radius: 18px;
+            background: #1677FF; color: white;
+            font-size: 13px; text-decoration: none; text-align: center;
+        }
+        .nav-link:active { background: #0958d9; }
+
+        /* 保存指示器 */
+        .save-toast {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(76,175,80,0.92); color: white;
+            padding: 8px 20px; border-radius: 20px;
+            font-size: 13px; z-index: 9999;
+            opacity: 0; transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .save-toast.show { opacity: 1; }
+
+        /* 照片墙 */
+        .photo-wall {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 8px; margin: 10px 0;
+        }
+        .photo-wall img {
+            width: 100%; border-radius: 10px;
+            aspect-ratio: 1; object-fit: cover;
+        }
+        .photo-wall .pw-empty {
+            border: 2px dashed #eee; border-radius: 10px;
+            aspect-ratio: 1; display: flex;
+            align-items: center; justify-content: center;
+            color: #ccc; font-size: 24px;
+        }
+
+        /* === 手机端适配 === */
+        @media (max-width: 600px) {
+            body { padding: 8px; }
+            .page { padding: 16px; margin: 10px auto; border-radius: 16px; }
+            h1 { font-size: 22px; }
+            .badge-area { padding: 15px; }
+            .badge-area h2 { font-size: 17px; }
+            .badge-area .name-input { font-size: 20px; width: 160px; }
+            .step { padding: 14px; }
+            .step h3 { font-size: 15px; padding-left: 20px; }
+            .choice-cards { flex-direction: column; gap: 8px; }
+            .choice-card { min-width: unset; padding: 14px; }
+            .choice-card .icon { font-size: 26px; }
+            .choice-card .label { font-size: 14px; }
+            .choice-card .detail { font-size: 12px; }
+            .weather-box { gap: 8px; }
+            .weather-item { padding: 12px 16px; }
+            .weather-item .w-icon { font-size: 32px; }
+            .weather-item .w-text { font-size: 13px; }
+            .checklist li { padding: 12px; font-size: 15px; min-height: 44px; }
+            .photo-missions { grid-template-columns: repeat(2, 1fr); }
+            .photo-mission { padding: 14px; }
+            .photo-mission .pm-icon { font-size: 28px; }
+            .photo-mission .pm-text { font-size: 12px; }
+            .achievements { gap: 6px; }
+            .achievement { width: 55px; }
+            .achievement .a-icon { font-size: 28px; }
+            .achievement .a-text { font-size: 9px; }
+            .write-area { font-size: 16px; /* prevent iOS zoom */ }
+            .day-card { padding: 15px; }
+            .day-card .timeline-row { font-size: 13px; }
+            .mom-tip { font-size: 11px; }
+            #starRating span { font-size: 36px; padding: 4px; }
+        }
+
+        /* 可编辑日程 */
+        .tl-text {
+            outline: none;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+            padding: 2px 4px;
+            min-width: 60px;
+            display: inline-block;
+        }
+        .tl-text:focus {
+            border-bottom-color: rgba(255,255,255,0.7);
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        .tl-del {
+            margin-left: 8px;
+            cursor: pointer;
+            opacity: 0.5;
+            font-size: 14px;
+        }
+        .tl-del:hover { opacity: 1; }
+        .add-tl-btn {
+            display: block;
+            margin: 10px auto 0;
+            padding: 8px 20px;
+            border: 2px dashed rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .add-tl-btn:hover { background: rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body>
+
+<!-- ===== 打印/分享提示 ===== -->
+<div class="no-print" style="text-align:center;margin-bottom:10px;">
+    <button class="print-btn" onclick="window.print()">🖨️ 打印版</button>
+    <button class="print-btn" onclick="shareToPhone()" style="background:#4CAF50;margin-left:8px;">📱 发到手机</button>
+    <p style="font-size:12px;color:#999;margin-top:5px;">点“发到手机”→复制链接→微信发给自己→手机打开</p>
+</div>
+
+<!-- ===== 第一页：小队长任命 + 计划制定 ===== -->
+<div class="page">
+    <h1>🌸 小队长的樱花徒步计划</h1>
+    <div class="subtitle">这是一份由小队长亲自制定的家庭出行计划！</div>
+
+    <!-- 小队长证书 -->
+    <div class="badge-area">
+        <div class="badge-icon">🎖️</div>
+        <h2>樱花徒步小队长任命书</h2>
+        <p>兹任命</p>
+        <input type="text" class="name-input" placeholder="写上你的名字" id="captainName">
+        <p>为本次「家庭樱花徒步」的<strong>小队长</strong></p>
+        <p>负责：选路线 · 查天气 · 准备物资 · 带队出发</p>
+        <p style="margin-top:10px;">📅 出行日期：2026年 3月 29日（星期日）</p>
+    </div>
+
+    <!-- 规划进度 -->
+    <div style="margin-bottom:20px;">
+        <strong>📊 小队长规划进度</strong>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%">0%</div>
+        </div>
+    </div>
+
+    <!-- 成就徽章 -->
+    <div style="text-align:center;margin-bottom:20px;">
+        <strong>🏅 成就徽章（完成任务就能点亮！）</strong>
+        <div class="achievements" id="achievements">
+            <div class="achievement" data-id="weather"><div class="a-icon">🌤️</div><div class="a-text">天气预报员</div></div>
+            <div class="achievement" data-id="route"><div class="a-icon">🗺️</div><div class="a-text">路线规划师</div></div>
+            <div class="achievement" data-id="pack"><div class="a-icon">🎒</div><div class="a-text">物资准备员</div></div>
+            <div class="achievement" data-id="time"><div class="a-icon">⏰</div><div class="a-text">时间管理师</div></div>
+            <div class="achievement" data-id="photo"><div class="a-icon">📸</div><div class="a-text">首席摄影师</div></div>
+            <div class="achievement" data-id="explore"><div class="a-icon">🔍</div><div class="a-text">自然探索家</div></div>
+            <div class="achievement" data-id="complete"><div class="a-icon">🌟</div><div class="a-text">超级小队长</div></div>
+        </div>
+    </div>
+
+    <!-- STEP 1: 查天气 -->
+    <div class="step" id="step1">
+        <div class="step-number">1</div>
+        <h3>🌤️ 任务一：查天气</h3>
+        <p>小队长，出门前先看看周日天气怎么样吧！</p>
+        <p style="font-size:13px;color:#888;margin:8px 0;">和妈妈一起打开手机天气App，看看周日的天气 👇</p>
+        <div class="weather-box">
+            <div class="weather-item" onclick="selectWeather(this,'☀️')"><div class="w-icon">☀️</div><div class="w-text">晴天</div></div>
+            <div class="weather-item" onclick="selectWeather(this,'⛅')"><div class="w-icon">⛅</div><div class="w-text">多云</div></div>
+            <div class="weather-item" onclick="selectWeather(this,'🌧️')"><div class="w-icon">🌧️</div><div class="w-text">下雨</div></div>
+        </div>
+        <div id="weatherResult" style="text-align:center;font-size:13px;color:#666;min-height:20px;"></div>
+        <div class="mom-tip no-print">根据天气让孩子自己判断：晴天/多云→"可以出发！" 下雨→"要带伞，还是换一天？" 让她做决定。</div>
+    </div>
+
+    <!-- STEP 2: 看地图 + 选路线 -->
+    <div class="step" id="step2">
+        <div class="step-number">2</div>
+        <h3>🗺️ 任务二：看地图，选路线</h3>
+        <p>小队长，先看看我们家附近有哪些赏花的地方！</p>
+        <p style="font-size:13px;color:#888;margin:5px 0;">🏠 = 我们家&nbsp;&nbsp;🌸 = 可以看樱花的地方</p>
+
+        <!-- 简化版地图 SVG（点击标记可跳转高德地图） -->
+        <svg viewBox="0 0 500 360" style="width:100%;max-width:500px;margin:10px auto;display:block;background:#f0f7ea;border-radius:16px;border:2px solid #e0e8d8;">
+            <!-- 水域 -->
+            <path d="M350 0 Q380 50 400 0 L500 0 L500 120 Q470 100 440 130 Q410 160 430 200 L500 250 L500 360 L400 360 Q380 300 350 280 Q320 250 300 200 Q290 170 310 130 Q330 90 350 0Z" fill="#d4eaf7" stroke="#b0d4e8" stroke-width="1"/>
+            <text x="420" y="80" font-size="12" fill="#6ba3c7" font-weight="bold">长江</text>
+            <text x="400" y="280" font-size="12" fill="#6ba3c7" font-weight="bold">黄浦江</text>
+
+            <!-- 道路 -->
+            <line x1="50" y1="180" x2="450" y2="180" stroke="#ccc" stroke-width="2" stroke-dasharray="6,4"/>
+            <line x1="250" y1="30" x2="250" y2="340" stroke="#ccc" stroke-width="2" stroke-dasharray="6,4"/>
+
+            <!-- 🏠 我们家 -->
+            <circle cx="250" cy="180" r="22" fill="#1677FF" opacity="0.15"/>
+            <text x="250" y="175" text-anchor="middle" font-size="26">🏠</text>
+            <text x="250" y="200" text-anchor="middle" font-size="11" fill="#1677FF" font-weight="bold">我们家</text>
+
+            <!-- A: 高东樱花园（近）——可点击 -->
+            <a href="https://uri.amap.com/marker?position=121.5920,31.3520&name=高东樱花园&callnative=1" target="_blank">
+                <circle cx="300" cy="140" r="25" fill="#FF69B4" opacity="0.08"/>
+                <circle cx="300" cy="140" r="18" fill="#FF69B4" opacity="0.15"/>
+                <text x="300" y="135" text-anchor="middle" font-size="22">🌸</text>
+                <text x="300" y="155" text-anchor="middle" font-size="10" fill="#FF1493" font-weight="bold">A 高东樱花园</text>
+            </a>
+            <line x1="260" y1="175" x2="290" y2="148" stroke="#FF69B4" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="268" y="158" font-size="9" fill="#FF69B4">5分钟</text>
+
+            <!-- B: 滨江森林公园（中）——可点击 -->
+            <a href="https://uri.amap.com/marker?position=121.6320,31.3780&name=滨江森林公园&callnative=1" target="_blank">
+                <circle cx="370" cy="90" r="25" fill="#4CAF50" opacity="0.08"/>
+                <circle cx="370" cy="90" r="18" fill="#4CAF50" opacity="0.15"/>
+                <text x="370" y="85" text-anchor="middle" font-size="22">🌲</text>
+                <text x="370" y="105" text-anchor="middle" font-size="10" fill="#2E7D32" font-weight="bold">B 滨江森林公园</text>
+            </a>
+            <line x1="265" y1="172" x2="358" y2="98" stroke="#4CAF50" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="300" y="125" font-size="9" fill="#4CAF50">10分钟</text>
+
+            <!-- C: 世纪公园（远）——可点击 -->
+            <a href="https://uri.amap.com/marker?position=121.5438,31.2091&name=世纪公园&callnative=1" target="_blank">
+                <circle cx="170" cy="270" r="25" fill="#FF9800" opacity="0.08"/>
+                <circle cx="170" cy="270" r="18" fill="#FF9800" opacity="0.15"/>
+                <text x="170" y="265" text-anchor="middle" font-size="22">🌸</text>
+                <text x="170" y="286" text-anchor="middle" font-size="10" fill="#E65100" font-weight="bold">C 世纪公园</text>
+            </a>
+            <line x1="240" y1="190" x2="180" y2="260" stroke="#FF9800" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <text x="200" y="230" font-size="9" fill="#FF9800">15分钟</text>
+
+            <!-- 指南针 -->
+            <g transform="translate(60,45)">
+                <circle cx="0" cy="0" r="18" fill="white" stroke="#ddd" stroke-width="1"/>
+                <text x="0" y="-5" text-anchor="middle" font-size="10" fill="#e74c3c" font-weight="bold">N</text>
+                <text x="0" y="12" text-anchor="middle" font-size="8" fill="#999">北</text>
+                <polygon points="0,-14 -4,-6 4,-6" fill="#e74c3c"/>
+            </g>
+
+            <!-- 点击提示 -->
+            <text x="250" y="348" text-anchor="middle" font-size="10" fill="#aaa">👆 点击樱花标记可打开高德地图导航</text>
+        </svg>
+
+        <p style="margin:12px 0 5px;">小队长，看完地图后选一条路线吧！有3个方案：</p>
+        <div class="choice-cards">
+            <div class="choice-card" onclick="selectRoute(this, 'A')">
+                <div class="icon">🌸</div>
+                <div class="label">A 家门口赏花</div>
+                <div class="detail">高东樱花园</div>
+                <div class="detail">🚗 5分钟·最近</div>
+                <div class="detail">🎫 免费</div>
+                <div class="detail">🚶 走路约1小时</div>
+                <div class="detail" style="color:#FF69B4;">⭐ 轻松</div>
+                <a class="nav-link" href="https://uri.amap.com/marker?position=121.5920,31.3520&name=高东樱花园&callnative=1" target="_blank" onclick="event.stopPropagation()">📍 看地图</a>
+            </div>
+            <div class="choice-card" onclick="selectRoute(this, 'B')">
+                <div class="icon">🌲</div>
+                <div class="label">B 樱花+森林探险</div>
+                <div class="detail">高东樱花园 →</div>
+                <div class="detail">滨江森林公园</div>
+                <div class="detail">🚗 10分钟</div>
+                <div class="detail">🚶 走路2-3小时</div>
+                <div class="detail" style="color:#4CAF50;">⭐⭐ 冒险</div>
+                <a class="nav-link" href="https://uri.amap.com/marker?position=121.6320,31.3780&name=滨江森林公园&callnative=1" target="_blank" onclick="event.stopPropagation()">📍 看地图</a>
+            </div>
+            <div class="choice-card" onclick="selectRoute(this, 'C')">
+                <div class="icon">🦢</div>
+                <div class="label">C 湖边看樱花</div>
+                <div class="detail">世纪公园</div>
+                <div class="detail">🚗 15分钟</div>
+                <div class="detail">🎫 ¥10</div>
+                <div class="detail">🚶 环湖走2小时</div>
+                <div class="detail" style="color:#FF9800;">⭐⭐ 湖景</div>
+                <a class="nav-link" href="https://uri.amap.com/marker?position=121.5438,31.2091&name=世纪公园&callnative=1" target="_blank" onclick="event.stopPropagation()">📍 看地图</a>
+            </div>
+        </div>
+        <div id="routeResult" style="text-align:center;font-size:13px;color:#666;min-height:20px;"></div>
+        <div class="mom-tip no-print">先让她看地图，问她："你能找到我们家在哪里吗？" 然后："A/B/C 哪个离我们家最近？" 引导她建立距离概念。三个方案都OK，让她自己选，关键是有"我做主"的感觉。</div>
+    </div>
+
+    <!-- STEP 3: 准备物资 -->
+    <div class="step" id="step3">
+        <div class="step-number">3</div>
+        <h3>🎒 任务三：准备出行物资</h3>
+        <p>小队长需要检查这些东西有没有准备好：</p>
+        <p style="font-size:12px;color:#999;margin:5px 0;">（点一下打✅，全部打勾就完成！）</p>
+        <ul class="checklist" id="packList">
+            <li onclick="toggleCheck(this)">水壶装满水（每人一瓶）</li>
+            <li onclick="toggleCheck(this)">小零食（面包/饼干/水果）</li>
+            <li onclick="toggleCheck(this)">湿巾和纸巾</li>
+            <li onclick="toggleCheck(this)">防晒霜（晴天需要）</li>
+            <li onclick="toggleCheck(this)">舒服的运动鞋</li>
+            <li onclick="toggleCheck(this)">手机（拍照用）</li>
+            <li onclick="toggleCheck(this)">垃圾袋（带走自己的垃圾）</li>
+            <li onclick="toggleCheck(this)">外套（早上可能凉）</li>
+        </ul>
+        <p style="font-size:13px;margin-top:10px;">还想带什么？小队长自己加：</p>
+        <textarea class="write-area" placeholder="写在这里..."></textarea>
+        <div class="mom-tip no-print">让她自己去家里找、拿、装进书包。可以给她一个小背包让她负责背自己的水和零食，增加参与感。</div>
+    </div>
+
+    <!-- STEP 4: 安排时间 -->
+    <div class="step" id="step4">
+        <div class="step-number">4</div>
+        <h3>⏰ 任务四：安排时间表</h3>
+        <p>小队长来决定几点出发吧！</p>
+        <div class="choice-cards">
+            <div class="choice-card" onclick="selectTime(this, 'early')">
+                <div class="icon">🌅</div>
+                <div class="label">早起出发</div>
+                <div class="detail">8:30 出门</div>
+                <div class="detail">人少，凉快</div>
+            </div>
+            <div class="choice-card" onclick="selectTime(this, 'normal')">
+                <div class="icon">☀️</div>
+                <div class="label">睡个懒觉</div>
+                <div class="detail">9:30 出门</div>
+                <div class="detail">不用早起</div>
+            </div>
+        </div>
+        <div id="timeResult" style="text-align:center;font-size:13px;color:#666;min-height:20px;"></div>
+        <div class="mom-tip no-print">两个时间都OK。让她自己选，然后引导她想：选早起→"那我们今晚要几点睡？"让她学习时间规划的连锁思维。</div>
+    </div>
+
+    <!-- STEP 5: 拍照任务 -->
+    <div class="step" id="step5">
+        <div class="step-number">5</div>
+        <h3>📸 任务五：摄影师任务卡</h3>
+        <p>小队长也是今天的首席摄影师！到了之后要完成这些拍照任务：</p>
+        <div class="photo-missions" id="photoMissions">
+            <div class="photo-mission" data-idx="0">
+                <div class="pm-icon">🌸</div>
+                <div class="pm-text">拍一朵<br>最美的樱花</div>
+                <label class="pm-upload">📷 拍照/选图<input type="file" accept="image/*" onchange="uploadPhoto(this, 0)"></label>
+                <div class="pm-preview" id="preview0"></div>
+            </div>
+            <div class="photo-mission" data-idx="1">
+                <div class="pm-icon">🌳</div>
+                <div class="pm-text">拍一棵<br>最大的樱花树</div>
+                <label class="pm-upload">📷 拍照/选图<input type="file" accept="image/*" onchange="uploadPhoto(this, 1)"></label>
+                <div class="pm-preview" id="preview1"></div>
+            </div>
+            <div class="photo-mission" data-idx="2">
+                <div class="pm-icon">👨‍👩‍👧</div>
+                <div class="pm-text">拍一张<br>全家福</div>
+                <label class="pm-upload">📷 拍照/选图<input type="file" accept="image/*" onchange="uploadPhoto(this, 2)"></label>
+                <div class="pm-preview" id="preview2"></div>
+            </div>
+            <div class="photo-mission" data-idx="3">
+                <div class="pm-icon">🐛</div>
+                <div class="pm-text">发现一个<br>小动物/小虫子</div>
+                <label class="pm-upload">📷 拍照/选图<input type="file" accept="image/*" onchange="uploadPhoto(this, 3)"></label>
+                <div class="pm-preview" id="preview3"></div>
+            </div>
+            <div class="photo-mission" data-idx="4">
+                <div class="pm-icon">🍃</div>
+                <div class="pm-text">捡一片<br>好看的花瓣</div>
+                <label class="pm-upload">📷 拍照/选图<input type="file" accept="image/*" onchange="uploadPhoto(this, 4)"></label>
+                <div class="pm-preview" id="preview4"></div>
+            </div>
+            <div class="photo-mission" data-idx="5">
+                <div class="pm-icon">🤳</div>
+                <div class="pm-text">拍妈妈<br>最美的样子</div>
+                <label class="pm-upload">📷 拍照/选图<input type="file" accept="image/*" onchange="uploadPhoto(this, 5)"></label>
+                <div class="pm-preview" id="preview5"></div>
+            </div>
+        </div>
+        <div class="mom-tip no-print">给她手机/相机拍照。拍照任务让徒步过程一直有"寻宝"的感觉不会无聊。回来后一起选最好的照片，培养审美。</div>
+    </div>
+
+    <!-- STEP 6: 自然探索 -->
+    <div class="step" id="step6">
+        <div class="step-number">6</div>
+        <h3>🔍 任务六：自然探索家</h3>
+        <p>小队长，走路的时候留意身边的花花草草和小动物！</p>
+        <p style="font-size:13px;color:#888;margin:8px 0;">找到一个就点一下，看看你能发现几种 👇</p>
+
+        <p style="font-weight:600;margin:12px 0 6px;">🌿 植物探索</p>
+        <ul class="checklist" id="plantList">
+            <li onclick="toggleNature(this)">🌸 粉色樱花（最常见的那种）</li>
+            <li onclick="toggleNature(this)">⚪ 白色樱花（仔细找找看）</li>
+            <li onclick="toggleNature(this)">🌼 油菜花（黄色一大片的）</li>
+            <li onclick="toggleNature(this)">🍀 三叶草（能找到四叶的吗？超级幸运！）</li>
+            <li onclick="toggleNature(this)">🌿 蒲公英（能吹散它吗？许个愿）</li>
+            <li onclick="toggleNature(this)">🌺 玉兰花（白色大花朵，像杯子一样）</li>
+        </ul>
+
+        <p style="font-weight:600;margin:12px 0 6px;">🐛 昆虫探索</p>
+        <ul class="checklist" id="insectList">
+            <li onclick="toggleNature(this)">🐜 蚂蚁（看看它们在搬什么东西）</li>
+            <li onclick="toggleNature(this)">🦋 蝴蝶（什么颜色的？画下来）</li>
+            <li onclick="toggleNature(this)">🐝 蜜蜂（在采花蜜呢！远远看就好）</li>
+            <li onclick="toggleNature(this)">🐞 瓢虫（背上有几个点？数数看）</li>
+            <li onclick="toggleNature(this)">🐌 蜗牛（潮湿的地方更容易找到）</li>
+            <li onclick="toggleNature(this)">🕸️ 蜘蛛网（早上有露珠的时候最好看）</li>
+        </ul>
+
+        <p style="margin:10px 0;">📝 小探索家笔记（写下或画出你观察到的）：</p>
+        <textarea class="write-area" data-key="nature_notes" style="min-height:80px;" placeholder="比如：我发现一只红色瓢虫，背上有7个黑点！还看到蚂蚁在搬面包屑..."></textarea>
+
+        <div class="mom-tip no-print">这个环节让孩子放慢脚步、学会观察。可以引导她：蚂蚁在搬什么？蜜蜂为什么绕着花转？为什么樱花有不同颜色？培养好奇心和科学思维。找到四叶草就是超级幸运日！</div>
+    </div>
+
+</div>
+
+<!-- ===== 第二页：出行日行程 + 总结 ===== -->
+<div class="page">
+    <h1>📋 出行日行程表</h1>
+    <div class="subtitle">由小队长 <span id="captainName2">___</span> 亲自制定</div>
+
+    <div class="day-card" id="dayPlan">
+        <h3>🌸 周日樱花徒步日 🌸</h3>
+        <div id="timelineItems">
+            <div class="timeline-row" data-default="true"><div class="time-dot">1</div><span class="tl-text" contenteditable="true">⏰ 起床 + 吃早饭</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">2</div><span class="tl-text" contenteditable="true">🎒 小队长检查物资（对照清单）</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">3</div><span class="tl-text" contenteditable="true">🚗 出发！小队长负责说"出发啦！"</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">4</div><span class="tl-text" contenteditable="true">🌸 到达 → 开始拍照 + 自然探索</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">5</div><span class="tl-text" contenteditable="true">🚶 开始徒步！完成摄影+探索任务</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">6</div><span class="tl-text" contenteditable="true">🧃 走累了 → 坐下来吃零食</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">7</div><span class="tl-text" contenteditable="true">📸 检查任务完成了几个</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">8</div><span class="tl-text" contenteditable="true">🚗 回家！聊聊今天最开心的事</span></div>
+            <div class="timeline-row" data-default="true"><div class="time-dot">9</div><span class="tl-text" contenteditable="true">📝 回家后填写"小队长总结报告"</span></div>
+        </div>
+        <button class="add-tl-btn" onclick="addTimelineItem()">➕ 小队长想加一个活动</button>
+        <p style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:6px;">💡 点文字可以改，点 ➕ 可以加新的</p>
+    </div>
+
+    <!-- 当日总结区域 -->
+    <div class="step" id="stepSummary">
+        <div class="step-number">★</div>
+        <h3>📝 小队长总结报告（回来后填）</h3>
+        
+        <p style="margin:10px 0;">今天一共走了多少步？（看手机计步器）</p>
+        <textarea class="write-area" data-key="summary_steps" style="min-height:35px;" placeholder="写在这里，比如：8000步"></textarea>
+        
+        <p style="margin:10px 0;">今天最喜欢的一个地方是？</p>
+        <textarea class="write-area" data-key="summary_favorite" style="min-height:35px;" placeholder="写在这里..."></textarea>
+
+        <p style="margin:10px 0;">今天最好看的一张照片是哪张？为什么？</p>
+        <textarea class="write-area" data-key="summary_bestphoto" style="min-height:50px;" placeholder="写在这里..."></textarea>
+
+        <p style="margin:10px 0;">� 今天发现了几种植物和小动物？最有趣的是什么？</p>
+        <textarea class="write-area" data-key="summary_nature" style="min-height:50px;" placeholder="写在这里..."></textarea>
+
+        <p style="margin:10px 0;">�🖼️ 今日照片墙</p>
+        <div class="photo-wall" id="photoWall"></div>
+
+        <p style="margin:10px 0;">下次还想去哪里？</p>
+        <textarea class="write-area" data-key="summary_next" style="min-height:35px;" placeholder="写在这里..."></textarea>
+
+        <p style="margin:10px 0;">给自己今天的表现打个分！（画星星）</p>
+        <div style="font-size:30px;text-align:center;margin:10px 0;cursor:pointer;" id="starRating">
+            <span onclick="setStars(1)">☆</span>
+            <span onclick="setStars(2)">☆</span>
+            <span onclick="setStars(3)">☆</span>
+            <span onclick="setStars(4)">☆</span>
+            <span onclick="setStars(5)">☆</span>
+        </div>
+    </div>
+
+    <!-- 最终成就 -->
+    <div class="badge-area" id="finalBadge" style="display:none;">
+        <div class="badge-icon">🏆</div>
+        <h2>恭喜！你是超级小队长！</h2>
+        <p style="font-size:15px;">你独立完成了一次家庭樱花徒步计划！</p>
+        <p>📅 2026年 3月 29日</p>
+        <p style="margin-top:10px;font-size:13px;">✨ 下一个目标：挑战更长的路线！✨</p>
+    </div>
+
+    <div class="mom-tip no-print" style="margin-top:15px;">
+        <strong>完成后仪式感建议：</strong><br>
+        ① 把她最好的照片洗出来贴墙上/冰箱上<br>
+        ② 让她给家人讲述今天的见闻（锻炼表达能力）<br>
+        ③ 把这份计划和总结报告也贴起来保存<br>
+        ④ 告诉她："你计划的这次出行，全家都很开心！"
+    </div>
+</div>
+
+<!-- 保存提示 -->
+<div class="save-toast" id="saveToast">✅ 已自动保存</div>
+
+<!-- 打印/分享按钮 -->
+<div class="no-print" style="text-align:center;margin:20px 0 40px;">
+    <button class="print-btn" onclick="window.print()">🖨️ 打印版</button>
+    <button class="print-btn" onclick="shareToPhone()" style="background:#4CAF50;margin-left:8px;">📱 发到手机</button>
+    <button class="print-btn" onclick="resetAll()" style="background:#999;margin-left:8px;font-size:13px;">🔄 重新开始</button>
+</div>
+
+<script>
+// ========== 状态管理 ==========
+var SAVE_KEY = 'sakura_captain_v2';
+var photos = {};
+var currentStars = 0;
+var completedSteps = { weather: false, route: false, pack: false, time: false, photo: false, explore: false };
+var savedWeather = null, savedRoute = null, savedTime = null;
+
+function showSaveToast() {
+    var t = document.getElementById('saveToast');
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 1200);
+}
+
+function saveState() {
+    var texts = {};
+    document.querySelectorAll('textarea.write-area[data-key]').forEach(function(ta) {
+        texts[ta.dataset.key] = ta.value;
+    });
+    var extraPack = document.querySelector('#step3 textarea.write-area:not([data-key])');
+    if (extraPack) texts['_extra_pack'] = extraPack.value;
+
+    var checklist = [];
+    document.querySelectorAll('#packList li').forEach(function(li) {
+        checklist.push(li.classList.contains('checked'));
+    });
+    var plantChecklist = [];
+    document.querySelectorAll('#plantList li').forEach(function(li) {
+        plantChecklist.push(li.classList.contains('checked'));
+    });
+    var insectChecklist = [];
+    document.querySelectorAll('#insectList li').forEach(function(li) {
+        insectChecklist.push(li.classList.contains('checked'));
+    });
+    var timelineData = [];
+    document.querySelectorAll('#timelineItems .timeline-row').forEach(function(r) {
+        var span = r.querySelector('.tl-text');
+        timelineData.push({ text: span ? span.textContent : '', isDefault: r.hasAttribute('data-default') });
+    });
+
+    var data = {
+        version: 2, name: document.getElementById('captainName').value,
+        steps: completedSteps, stars: currentStars,
+        weather: savedWeather, route: savedRoute, time: savedTime,
+        checklist: checklist, texts: texts, photos: photos,
+        plantChecklist: plantChecklist, insectChecklist: insectChecklist,
+        timeline: timelineData
+    };
+    try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+        showSaveToast();
+    } catch(e) {
+        if (e.name === 'QuotaExceededError') alert('存储空间不足，照片太多。建议减少照片数量。');
+    }
+}
+
+function loadState() {
+    try {
+        var raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) raw = localStorage.getItem('sakura_captain_data');
+        if (!raw) return;
+        var data = JSON.parse(raw);
+
+        if (data.name) {
+            document.getElementById('captainName').value = data.name;
+            document.getElementById('captainName2').textContent = data.name;
+        }
+        if (data.stars) setStars(data.stars, true);
+
+        if (data.weather) {
+            savedWeather = data.weather;
+            var wMap = { '\u2600\ufe0f': 0, '\u26c5': 1, '\ud83c\udf27\ufe0f': 2 };
+            var wItems = document.querySelectorAll('.weather-item');
+            if (wItems[wMap[data.weather]] !== undefined) selectWeather(wItems[wMap[data.weather]], data.weather, true);
+        }
+        if (data.route) {
+            savedRoute = data.route;
+            var rMap = { 'A': 0, 'B': 1, 'C': 2 };
+            var rCards = document.querySelectorAll('#step2 .choice-card');
+            if (rCards[rMap[data.route]]) selectRoute(rCards[rMap[data.route]], data.route, true);
+        }
+        if (data.time) {
+            savedTime = data.time;
+            var tMap = { 'early': 0, 'normal': 1 };
+            var tCards = document.querySelectorAll('#step4 .choice-card');
+            if (tCards[tMap[data.time]]) selectTime(tCards[tMap[data.time]], data.time, true);
+        }
+        if (data.checklist) {
+            var lis = document.querySelectorAll('#packList li');
+            data.checklist.forEach(function(v, i) { if (v && lis[i]) lis[i].classList.add('checked'); });
+            if (document.querySelectorAll('#packList li.checked').length === lis.length) {
+                completedSteps.pack = true;
+                document.getElementById('step3').classList.add('done');
+            }
+        }
+        if (data.texts) {
+            document.querySelectorAll('textarea.write-area[data-key]').forEach(function(ta) {
+                if (data.texts[ta.dataset.key]) ta.value = data.texts[ta.dataset.key];
+            });
+            var ep = document.querySelector('#step3 textarea.write-area:not([data-key])');
+            if (ep && data.texts['_extra_pack']) ep.value = data.texts['_extra_pack'];
+        }
+        if (data.photos) {
+            photos = data.photos;
+            Object.keys(photos).forEach(function(k) { showPhotoPreview(parseInt(k), photos[k]); });
+            if (Object.keys(photos).length >= 4) {
+                completedSteps.photo = true;
+                document.getElementById('step5').classList.add('done');
+            }
+        }
+        if (data.plantChecklist) {
+            var plis = document.querySelectorAll('#plantList li');
+            data.plantChecklist.forEach(function(v, i) { if (v && plis[i]) plis[i].classList.add('checked'); });
+        }
+        if (data.insectChecklist) {
+            var ilis = document.querySelectorAll('#insectList li');
+            data.insectChecklist.forEach(function(v, i) { if (v && ilis[i]) ilis[i].classList.add('checked'); });
+        }
+        var pDone = document.querySelectorAll('#plantList li.checked').length;
+        var iDone = document.querySelectorAll('#insectList li.checked').length;
+        if (pDone + iDone >= 3) {
+            completedSteps.explore = true;
+            document.getElementById('step6').classList.add('done');
+        }
+        if (data.timeline && data.timeline.length > 0) {
+            var container = document.getElementById('timelineItems');
+            container.innerHTML = '';
+            data.timeline.forEach(function(item, idx) {
+                var div = document.createElement('div');
+                div.className = 'timeline-row';
+                if (item.isDefault) div.setAttribute('data-default', 'true');
+                var html = '<div class="time-dot">' + (idx + 1) + '</div>' +
+                    '<span class="tl-text" contenteditable="true">' + item.text + '</span>';
+                if (!item.isDefault) html += '<span class="tl-del" onclick="removeTimelineItem(this)">✕</span>';
+                div.innerHTML = html;
+                container.appendChild(div);
+            });
+        }
+        if (data.steps) completedSteps = data.steps;
+        updateProgress(true);
+        renderPhotoWall();
+    } catch(e) { console.log('loadState error:', e); }
+}
+
+function resetAll() {
+    if (confirm('确定要清除所有填写内容和照片吗？')) {
+        localStorage.removeItem(SAVE_KEY);
+        localStorage.removeItem('sakura_captain_data');
+        location.reload();
+    }
+}
+
+function shareToPhone() {
+    var path = location.href;
+    if (navigator.share) {
+        navigator.share({ title: '\ud83c\udf38 小队长的樱花徒步计划', url: path });
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(path).then(function() {
+            alert('\u2705 链接已复制！\n\n方法1：发到微信"文件传输助手"，手机打开\n方法2：手机 OneDrive App 直接打开此文件');
+        });
+    } else {
+        prompt('复制链接，发到微信"文件传输助手"：', path);
+    }
+}
+
+function updateProgress(silent) {
+    var done = Object.values(completedSteps).filter(Boolean).length;
+    var total = Object.keys(completedSteps).length;
+    var pct = Math.round(done / total * 100);
+    var fill = document.getElementById('progressFill');
+    fill.style.width = pct + '%';
+    fill.textContent = pct + '%';
+    Object.keys(completedSteps).forEach(function(key) {
+        var badge = document.querySelector('.achievement[data-id="' + key + '"]');
+        if (badge) badge.classList.toggle('unlocked', completedSteps[key]);
+    });
+    if (done === total) {
+        var c = document.querySelector('.achievement[data-id="complete"]');
+        if (c) c.classList.add('unlocked');
+        document.getElementById('finalBadge').style.display = 'block';
+    }
+    if (!silent) saveState();
+}
+
+function selectWeather(el, icon, silent) {
+    document.querySelectorAll('.weather-item').forEach(function(e) { e.classList.remove('selected'); });
+    el.classList.add('selected');
+    savedWeather = icon;
+    var r = document.getElementById('weatherResult');
+    r.innerHTML = icon === '\ud83c\udf27\ufe0f'
+        ? '\ud83c\udf27\ufe0f 下雨了！小队长决定：<strong>带伞出发</strong> 还是 <strong>换一天</strong>？'
+        : icon + ' 天气不错！适合出去赏花！小队长说可以出发吗？';
+    completedSteps.weather = true;
+    document.getElementById('step1').classList.add('done');
+    if (!silent) updateProgress();
+}
+
+function selectRoute(el, route, silent) {
+    document.querySelectorAll('#step2 .choice-card').forEach(function(e) { e.classList.remove('selected'); });
+    el.classList.add('selected');
+    savedRoute = route;
+    var r = document.getElementById('routeResult');
+    if (route === 'A')      r.innerHTML = '\u2705 小队长选了：<strong>A 高东樱花园</strong>！家门口轻松赏花 \ud83c\udf38';
+    else if (route === 'B') r.innerHTML = '\u2705 小队长选了：<strong>B 樱花+森林探险</strong>！挑战更长路线，好勇敢！\ud83c\udf32';
+    else                    r.innerHTML = '\u2705 小队长选了：<strong>C 世纪公园</strong>！去湖边看樱花倒影 \ud83e\udda2';
+    completedSteps.route = true;
+    document.getElementById('step2').classList.add('done');
+    if (!silent) updateProgress();
+}
+
+function toggleCheck(el) {
+    el.classList.toggle('checked');
+    var all = document.querySelectorAll('#packList li');
+    var done = document.querySelectorAll('#packList li.checked');
+    if (done.length === all.length) {
+        completedSteps.pack = true;
+        document.getElementById('step3').classList.add('done');
+    }
+    updateProgress();
+}
+
+function selectTime(el, time, silent) {
+    document.querySelectorAll('#step4 .choice-card').forEach(function(e) { e.classList.remove('selected'); });
+    el.classList.add('selected');
+    savedTime = time;
+    var r = document.getElementById('timeResult');
+    r.innerHTML = time === 'early'
+        ? '\u23f0 小队长决定：<strong>8:30出发</strong>！那今晚要早点睡哦～'
+        : '\u23f0 小队长决定：<strong>9:30出发</strong>！可以睡个懒觉 \ud83d\ude0a';
+    completedSteps.time = true;
+    document.getElementById('step4').classList.add('done');
+    if (!silent) updateProgress();
+}
+
+function uploadPhoto(input, idx) {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+            var canvas = document.createElement('canvas');
+            var max = 600, w = img.width, h = img.height;
+            if (w > h) { if (w > max) { h = h * max / w; w = max; } }
+            else       { if (h > max) { w = w * max / h; h = max; } }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            photos[idx] = dataUrl;
+            showPhotoPreview(idx, dataUrl);
+            var mission = document.querySelector('.photo-mission[data-idx="' + idx + '"]');
+            if (mission) mission.classList.add('done');
+            if (Object.keys(photos).length >= 4) {
+                completedSteps.photo = true;
+                document.getElementById('step5').classList.add('done');
+            }
+            updateProgress();
+            renderPhotoWall();
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function showPhotoPreview(idx, dataUrl) {
+    var c = document.getElementById('preview' + idx);
+    if (!c) return;
+    c.innerHTML = '<img class="pm-photo" src="' + dataUrl + '">';
+    var m = document.querySelector('.photo-mission[data-idx="' + idx + '"]');
+    if (m) m.classList.add('done');
+}
+
+function renderPhotoWall() {
+    var wall = document.getElementById('photoWall');
+    if (!wall) return;
+    var labels = ['\ud83c\udf38最美樱花','\ud83c\udf33最大樱花树','\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67全家福','\ud83d\udc1b小动物','\ud83c\udf43花瓣','\ud83e\udd33最美妈妈'];
+    var html = '';
+    var keys = Object.keys(photos).sort();
+    keys.forEach(function(k) {
+        html += '<div><img src="'+photos[k]+'"><div style="text-align:center;font-size:10px;color:#999;margin-top:2px;">'+(labels[k]||'')+'</div></div>';
+    });
+    for (var i = keys.length; i < 6; i++) html += '<div class="pw-empty">\ud83d\udcf7</div>';
+    wall.innerHTML = html;
+}
+
+function toggleNature(el) {
+    el.classList.toggle('checked');
+    var pDone = document.querySelectorAll('#plantList li.checked').length;
+    var iDone = document.querySelectorAll('#insectList li.checked').length;
+    if (pDone + iDone >= 3) {
+        completedSteps.explore = true;
+        document.getElementById('step6').classList.add('done');
+    }
+    updateProgress();
+}
+
+function addTimelineItem() {
+    var container = document.getElementById('timelineItems');
+    var num = container.querySelectorAll('.timeline-row').length + 1;
+    var div = document.createElement('div');
+    div.className = 'timeline-row';
+    div.innerHTML = '<div class="time-dot">' + num + '</div>' +
+        '<span class="tl-text" contenteditable="true">✏️ 写上活动内容</span>' +
+        '<span class="tl-del" onclick="removeTimelineItem(this)">✕</span>';
+    container.appendChild(div);
+    div.querySelector('.tl-text').focus();
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 500);
+}
+
+function removeTimelineItem(btn) {
+    btn.parentElement.remove();
+    var rows = document.querySelectorAll('#timelineItems .timeline-row');
+    rows.forEach(function(r, i) { r.querySelector('.time-dot').textContent = i + 1; });
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 500);
+}
+
+function setStars(n, silent) {
+    currentStars = n;
+    document.querySelectorAll('#starRating span').forEach(function(s, i) {
+        s.textContent = i < n ? '\u2b50' : '\u2606';
+    });
+    if (!silent) saveState();
+}
+
+document.getElementById('captainName').addEventListener('input', function() {
+    document.getElementById('captainName2').textContent = this.value || '___';
+    saveState();
+});
+
+var saveTimer = null;
+document.querySelectorAll('textarea.write-area').forEach(function(ta) {
+    ta.addEventListener('input', function() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(saveState, 500);
+    });
+});
+
+loadState();
+renderPhotoWall();
+
+document.getElementById('timelineItems').addEventListener('input', function() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveState, 500);
+});
+</script>
+
+</body>
+</html>
